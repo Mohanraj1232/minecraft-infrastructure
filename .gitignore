@@ -1,0 +1,21 @@
+# Secrets and credentials
+.env
+*.key
+*.pem
+
+# Minecraft world data (backed up to Object Storage)
+minecraft/data/
+
+# Backup archives
+backups/
+*.tar.gz
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db

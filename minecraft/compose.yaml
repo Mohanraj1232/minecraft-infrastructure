@@ -1,0 +1,28 @@
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: minecraft
+
+    restart: unless-stopped
+
+    stop_grace_period: 2m
+
+    ports:
+      - "25565:25565"
+
+    environment:
+      EULA: "TRUE"
+      TYPE: "VANILLA"
+      VERSION: "${MC_VERSION}"
+
+      MEMORY: "4G"
+
+      MAX_PLAYERS: "4"
+
+      ONLINE_MODE: "FALSE"
+
+      VIEW_DISTANCE: "12"
+      SIMULATION_DISTANCE: "6"
+
+    volumes:
+      - ./data:/data

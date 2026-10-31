@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Control Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+  <div id="login-section">
+    <div class="login-card">
+      <h1>Minecraft Control Panel</h1>
+      <form id="login-form" autocomplete="off">
+        <input type="password" id="login-password" placeholder="Enter password" required autofocus>
+        <button type="submit" class="btn btn-primary">Log In</button>
+      </form>
+      <span id="login-error" class="error-text"></span>
+    </div>
+  </div>
+
+  <div id="dashboard-section" class="hidden">
+    <header>
+      <h1>Minecraft Control Panel</h1>
+      <button id="btn-logout" class="btn btn-outline">Logout</button>
+    </header>
+
+    <div class="grid">
+      <div class="card" id="status-card">
+        <h2>Server Status</h2>
+        <div class="status-row">
+          <span id="status-indicator" class="status-dot"></span>
+          <span id="status-text">Unknown</span>
+        </div>
+        <div class="status-details">
+          <div class="detail"><span class="label">State</span><span id="detail-state">-</span></div>
+          <div class="detail"><span class="label">Image</span><span id="detail-image">-</span></div>
+          <div class="detail"><span class="label">Started</span><span id="detail-started">-</span></div>
+        </div>
+      </div>
+
+      <div class="card" id="controls-card">
+        <h2>Server Controls</h2>
+        <div class="button-group">
+          <button id="btn-start" class="btn btn-start">Start</button>
+          <button id="btn-stop" class="btn btn-stop">Stop</button>
+          <button id="btn-restart" class="btn btn-restart">Restart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="logs-card">
+      <div class="card-header">
+        <h2>Server Logs</h2>
+        <div class="log-controls">
+          <select id="log-lines">
+            <option value="50">50 lines</option>
+            <option value="100" selected>100 lines</option>
+            <option value="200">200 lines</option>
+            <option value="500">500 lines</option>
+          </select>
+          <button id="btn-refresh-logs" class="btn btn-outline">Refresh</button>
+        </div>
+      </div>
+      <pre id="log-viewer">No logs loaded.</pre>
+    </div>
+
+    <div class="card" id="backup-card">
+      <div class="card-header">
+        <h2>Backup Management</h2>
+        <button id="btn-backup" class="btn btn-primary">Backup Now</button>
+      </div>
+      <div id="backup-progress" class="hidden">
+        <div class="progress-bar-track"><div id="backup-progress-bar" class="progress-bar-fill"></div></div>
+        <span id="backup-phase">-</span>
+      </div>
+      <table id="backup-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Size</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="backup-tbody">
+          <tr><td colspan="4" class="muted">No backups loaded.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <dialog id="confirm-dialog">
+    <div class="dialog-body">
+      <p id="confirm-message">Are you sure?</p>
+      <div class="dialog-actions">
+        <button id="confirm-cancel" class="btn btn-outline">Cancel</button>
+        <button id="confirm-ok" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1326,7 +1326,7 @@ codes.
   1       Finalize Vanilla Minecraft settings      Finalized
   2       Finalize 12-chunk view distance          Finalized
   3       Select exact Minecraft version           Pending
-  4       Create private GitHub repository         Pending
+  4       Create private GitHub repository         Done
   5       Create Object Storage bucket             Pending
   6       Configure Dynamic Group and IAM          Pending
   7       Create Ubuntu A1 VM                      Pending

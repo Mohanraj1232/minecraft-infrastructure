@@ -214,6 +214,8 @@ services:
 
       ONLINE_MODE: "FALSE"
 
+      SEED: "${MC_SEED}"
+
       VIEW_DISTANCE: "12"
       SIMULATION_DISTANCE: "6"
 
@@ -230,6 +232,7 @@ File: `~/minecraft/.env`
 
 ``` dotenv
 MC_VERSION=REPLACE_WITH_CONFIRMED_VERSION
+MC_SEED=
 ```
 
 The exact version will be selected before deployment.
